@@ -1,50 +1,32 @@
-
 name: Build Windows EXE
-
 on:
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - name: Download source
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-
-      - name: Install PyInstaller
-        run: python -m pip install --upgrade pip pyinstaller
-
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pyinstaller pillow imageio-ffmpeg
       - name: Find app.py and build EXE
         shell: pwsh
         run: |
           $script = Get-ChildItem -Path $env:GITHUB_WORKSPACE -Filter app.py -Recurse |
             Where-Object { $_.FullName -notmatch '\\(\.git|dist|build)\\' } |
             Select-Object -First 1
-
-          if (-not $script) {
-            throw "app.py was not found in the repository."
-          }
-
+          if (-not $script) { throw 'app.py was not found in the repository.' }
           Push-Location $script.DirectoryName
           try {
-            pyinstaller --noconfirm --clean --onefile --windowed `
-              --name TrenuemoRozum `
-              --distpath "$env:GITHUB_WORKSPACE\dist" `
-              --workpath "$env:RUNNER_TEMP\pyinstaller-work" `
-              app.py
-          }
-          finally {
-            Pop-Location
-          }
-
+            pyinstaller --noconfirm --clean --onefile --windowed --name Viktoryna --collect-all imageio_ffmpeg --collect-all PIL --distpath "$env:GITHUB_WORKSPACE\dist" --workpath "$env:RUNNER_TEMP\pyinstaller-work" app.py
+          } finally { Pop-Location }
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: TrenuemoRozum-Windows-x64
-          path: dist/TrenuemoRozum.exe
+          name: Viktoryna-Windows-x64
+          path: dist/Viktoryna.exe
           if-no-files-found: error
