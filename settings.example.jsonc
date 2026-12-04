@@ -1,0 +1,74 @@
+// ПРИКЛАД ФАЙЛУ НАЛАШТУВАНЬ ПРОГРАМИ «ВІКТОРИНА»
+// Після першого збереження програма створить поруч із EXE файл «налаштування.jsonc».
+// Координати відраховуються від центра кадру 1920×1080:
+// X: від'ємне значення — ліворуч, додатне — праворуч.
+// Y: від'ємне значення — вниз, додатне — вгору.
+// Наприклад, X=100, Y=50 означає 100 пікселів праворуч і 50 пікселів вище центра.
+{
+  // Шляхи до вхідних файлів та теки для готового відео.
+  "quiz_file": "",
+  "background": "",
+  "banner": "",
+  "timer": "",
+  "output_dir": "",
+
+  // Кольори у форматі HEX. Їх можна змінювати у вкладці «Оформлення».
+  "colors": {
+    "question": "#102957",
+    "answers": "#080808",
+    "correct_text": "#FFFFFF",
+    "correct_plate": "#8500F5",
+    "counter_current": "#FFD34E",
+    "counter_total": "#FFFFFF"
+  },
+
+  // Назви файлів шрифтів, встановлених у Windows.
+  "fonts": {
+    "question": "impact.ttf",
+    "answers": "impact.ttf",
+    "correct": "impact.ttf",
+    "counter": "Spaceland-Ten Bold B.ttf"
+  },
+
+  // Положення написів відносно центра кадру. Для зміщення змінюйте X та Y.
+  "positions": {
+    "question": { "x": 0, "y": 240 },
+    "answer_A": { "x": -260, "y": 105 },
+    "answer_B": { "x": 260, "y": 105 },
+    "answer_V": { "x": -260, "y": -25 },
+    "answer_G": { "x": 260, "y": -25 },
+    "correct_plate": { "x": 0, "y": -18 },
+    "correct_text": { "x": 0, "y": 0 },
+    "counter_current": { "x": -120, "y": 492 },
+    "counter_total": { "x": 25, "y": 492 },
+    "timer": { "x": 0, "y": 0 }
+  },
+
+  // Розміри у пікселях. Не змінюйте, якщо поточне оформлення вас влаштовує.
+  "sizes": {
+    "question": 88,
+    "answers": 54,
+    "correct": 72,
+    "counter": 64,
+    "question_max_width": 1450,
+    "answer_max_width": 620,
+    "correct_plate_width_min": 240,
+    "correct_plate_height": 136,
+    "correct_plate_padding_x": 70,
+    "correct_plate_padding_y": 34,
+    "correct_plate_radius": 34
+  },
+
+  // Час у секундах від початку 16-секундного запитання.
+  "timing": {
+    "answer_A": 3,
+    "answer_B": 4,
+    "answer_V": 5,
+    "answer_G": 6,
+    "answers_disappear": 13,
+    "timer_start": 8,
+    "timer_end": 13,
+    "correct_start": 13,
+    "correct_end": 16
+  }
+}
