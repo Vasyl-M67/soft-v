@@ -5,26 +5,26 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Download source
+      - name: Завантажити файли репозиторію
         uses: actions/checkout@v4
-      - name: Set up Python
+      - name: Встановити Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install dependencies
+      - name: Встановити потрібні бібліотеки
         run: python -m pip install --upgrade pip pyinstaller pillow imageio-ffmpeg
-      - name: Find app.py and build EXE
+      - name: Знайти програму та створити EXE
         shell: pwsh
         run: |
           $script = Get-ChildItem -Path $env:GITHUB_WORKSPACE -Filter app.py -Recurse |
             Where-Object { $_.FullName -notmatch '\\(\.git|dist|build)\\' } |
             Select-Object -First 1
-          if (-not $script) { throw 'app.py was not found in the repository.' }
+          if (-not $script) { throw 'Не знайдено файл app.py у репозиторії.' }
           Push-Location $script.DirectoryName
           try {
             pyinstaller --noconfirm --clean --onefile --windowed --name Viktoryna --collect-all imageio_ffmpeg --collect-all PIL --distpath "$env:GITHUB_WORKSPACE\dist" --workpath "$env:RUNNER_TEMP\pyinstaller-work" app.py
           } finally { Pop-Location }
-      - name: Upload EXE
+      - name: Завантажити готовий EXE
         uses: actions/upload-artifact@v4
         with:
           name: Viktoryna-Windows-x64
